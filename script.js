@@ -239,12 +239,6 @@ const infoPanel = document.getElementById('infoPanel');
 document.getElementById('infoBtn').addEventListener('click', () => { infoPanel.hidden = !infoPanel.hidden; });
 document.getElementById('infoClose').addEventListener('click', () => { infoPanel.hidden = true; });
 
-function signIn() {
-  window.location.href = 'https://accounts.google.com/AccountChooser?continue=' +
-    encodeURIComponent(location.href);
-}
-document.getElementById('signInBtn').addEventListener('click', signIn);
-document.querySelectorAll('[data-signin]').forEach(b => b.addEventListener('click', signIn));
 
 window.addEventListener('hashchange', render);
 render();

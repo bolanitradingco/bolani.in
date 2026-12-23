@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Pro — Bolani Trading Co.</title>
+<meta name="description" content="Amaan Sheikh, accountant at Bolani Trading Co. — bookkeeping, client ledgers, TDS and tax records, stock and import tracking for an import-export trading business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#/" data-nav>
+    <span class="logo-mark">B/</span>
+    <span class="logo-text">BOLANI TRADING<br>CO.</span>
+  </a>
+  <div class="header-actions">
+    <button class="pill-btn outline" id="signInBtn" type="button">SIGN IN</button>
+    <button class="circle-btn" id="infoBtn" type="button" aria-label="Company information">i</button>
+    <button class="circle-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+  </div>
+  <div class="info-panel" id="infoPanel" hidden>
+    <div class="info-head"><span>COMPANY INFORMATION</span><button id="infoClose" type="button" aria-label="Close">✕</button></div>
+    <div class="info-row"><span>Company</span><strong>Bolani Trading Co.</strong></div>
+    <div class="info-row"><span>Industry</span><strong>Import &amp; Export Trading</strong></div>
+    <div class="info-row"><span>Email</span><a href="mailto:hello@bolanitrading.co">hello@bolanitrading.co</a></div>
+    <div class="info-row"><span>Phone</span><a href="tel:+919876543210">+91 98765 43210</a></div>
+    <div class="info-row"><span>Location</span><strong>Mumbai, India</strong></div>
+  </div>
+</header>
+
+<nav class="menu-overlay" id="menuOverlay" hidden>
+  <div class="menu-top">
+    <a class="logo" href="#/" data-nav><span class="logo-mark">B/</span><span class="logo-text">BOLANI TRADING<br>CO.</span></a>
+    <div class="header-actions">
+      <button class="pill-btn outline" type="button" data-signin>SIGN IN</button>
+      <button class="circle-btn" id="menuClose" type="button" aria-label="Close menu">✕</button>
+    </div>
+  </div>
+  <div class="menu-links">
+    <a href="#/" data-nav><span>01</span> Home</a>
+    <a href="#/about" data-nav><span>02</span> Profile</a>
+    <a href="#/services" data-nav><span>03</span> Services</a>
+    <a href="#/work" data-nav><span>04</span> Experience</a>
+  </div>
+  <div class="menu-socials">
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<div class="modal-backdrop" id="enquiryModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle">
+    <div class="modal-head">
+      <div><p class="eyebrow">ENQUIRY</p><h2 id="enquiryTitle">Send us a message</h2></div>
+      <button class="circle-btn" id="enquiryClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="enquiryForm">
+      <label>YOUR NAME<input name="name" type="text" placeholder="e.g. Rahul Sharma" required></label>
+      <label>EMAIL<input name="email" type="email" placeholder="you@company.com" required></label>
+      <label>PHONE (OPTIONAL)<input name="phone" type="tel" placeholder="+91 …"></label>
+      <label>SUBJECT<input name="subject" type="text" placeholder="What is this about?"></label>
+      <label>MESSAGE<textarea name="message" rows="4" placeholder="Tell us a little about what you need…" required></textarea></label>
+      <button class="pill-btn solid full" type="submit">SEND MESSAGE ↗</button>
+      <p class="form-note" id="formNote" hidden></p>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -9,8 +9,8 @@ const darkFooter = `
     <button class="pill-btn outline-light" type="button" data-enquiry>SEND US A MESSAGE</button>
   </div>
   <div class="contact-cols">
-    <div><h4>EMAIL</h4><a href="mailto:hello@bolanitrading.co">hello@bolanitrading.co</a></div>
-    <div><h4>PHONE</h4><a href="tel:+919876543210">+91 98765 43210</a></div>
+    <div><h4>EMAIL</h4><a href="mailto:mhamaan25@gmail.com">mhamaan25@gmail.com</a></div>
+    <div><h4>PHONE</h4><a href="tel:+919811816501">+91 98118 16501</a></div>
     <div><h4>LOCATION</h4><p>Mumbai, India</p></div>
   </div>
   <div class="footer-bar">
@@ -18,7 +18,7 @@ const darkFooter = `
     <span class="socials">
       <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/mhamaann" target="_blank" rel="noopener">Instagram</a>
     </span>
   </div>
 </div></footer>`;
@@ -91,9 +91,18 @@ const aboutPage = `
   <h1 class="reveal">Amaan<br><em class="gold">Sheikh</em></h1>
   <p class="role-line reveal">ACCOUNTANT &middot; BOLANI TRADING CO.</p>
   <p class="lead reveal">An accountant who believes clean books are a competitive advantage. At Bolani Trading Co. I manage the full accounting cycle for an import-export business &mdash; from daily billing to tax records &mdash; across Busy, Sanjita and Excel.</p>
-  <figure class="portrait reveal">
-    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80" alt="Amaan Sheikh">
+  <figure class="portrait reveal pop-in" id="profileFigure" role="button" tabindex="0" aria-label="Amaan Sheikh profile — tap for Instagram and WhatsApp">
+    <img src="profile.jpg" alt="Amaan Sheikh">
+    <span class="corner-logos">
+      <a class="corner-logo instagram" href="https://www.instagram.com/mhamaannmhamaann" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+      <a class="corner-logo whatsapp" href="https://wa.me/919811816501" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86zm4.52-6.14c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></a>
+    </span>
     <figcaption>AMAAN SHEIKH<br>ACCOUNTANT</figcaption>
+    <div class="profile-options" id="profileOptions" hidden>
+      <a class="profile-option instagram" href="https://www.instagram.com/mhamaannmhamaann" target="_blank" rel="noopener"><span class="option-logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></span>Instagram</a>
+      <a class="profile-option whatsapp" href="https://wa.me/919811816501" target="_blank" rel="noopener"><span class="option-logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86zm4.52-6.14c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></span>WhatsApp</a>
+      <a class="profile-option email" href="mailto:mhamaan25@gmail.com"><span class="option-logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></span>mhamaan25@gmail.com</a>
+    </div>
   </figure>
 </div></section>
 <section class="story"><div class="wrap">
@@ -116,7 +125,7 @@ const aboutPage = `
   <div class="chips reveal">
     <a class="chip" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
     <a class="chip" href="https://github.com/" target="_blank" rel="noopener">GitHub &#8599;</a>
-    <a class="chip" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram &#8599;</a>
+    <a class="chip" href="https://www.instagram.com/mhamaann" target="_blank" rel="noopener">Instagram &#8599;</a>
   </div>
   <div style="margin-top:2.5rem" class="reveal"><a class="pill-btn solid" href="#">DOWNLOAD CV &#8595;</a></div>
 </div></section>
@@ -215,6 +224,13 @@ function bindDynamic() {
   document.querySelectorAll('[data-enquiry]').forEach(btn => {
     btn.addEventListener('click', () => { modal.hidden = false; });
   });
+  const fig = document.getElementById('profileFigure');
+  if (fig) {
+    const opts = document.getElementById('profileOptions');
+    const toggle = () => { opts.hidden = !opts.hidden; fig.classList.toggle('options-open', !opts.hidden); };
+    fig.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+    fig.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  }
 }
 document.getElementById('enquiryClose').addEventListener('click', () => { modal.hidden = true; });
 modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
@@ -224,7 +240,7 @@ document.getElementById('enquiryForm').addEventListener('submit', e => {
   const subject = encodeURIComponent(data.get('subject') || 'Website enquiry');
   const body = encodeURIComponent(
     `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || '-'}\n\n${data.get('message')}`);
-  window.location.href = `mailto:hello@bolanitrading.co?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:mhamaan25@gmail.com?subject=${subject}&body=${body}`;
   const note = document.getElementById('formNote');
   note.textContent = 'Thank you — your email app will open with the message ready to send.';
   note.hidden = false;

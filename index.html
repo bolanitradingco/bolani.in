@@ -388,6 +388,16 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
 .toast.show{visibility:visible;transform:translate(-50%,0)}
 
 /* ---------- Responsive ---------- */
+/* Desktop/browser: header pill hugs its contents — brand name, menu options,
+   Start button and i-info sit together with small even gaps, no empty gap
+   between the name and the options. */
+@media(min-width:1081px){
+  header{width:fit-content;max-width:calc(100vw - 24px)}
+  .header-in{gap:14px;padding:8px 22px}
+  nav.main{margin-left:6px}
+  .header-actions{margin-left:6px}
+  .info-popover{right:max(12px,calc((100vw - 1010px)/2))}
+}
 @media(max-width:1080px){
   nav.main{display:none}
   .burger{display:grid}

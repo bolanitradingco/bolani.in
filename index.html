@@ -365,6 +365,9 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
 .info-popover .info-rows dd{font-size:13.5px;line-height:1.45}
 .info-map{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream-2)}
 .info-map iframe{width:100%;height:176px;min-height:176px;border:0;display:block;background:#EAE4D3}
+.info-map-frame{position:relative;line-height:0}
+.info-map-pin{position:absolute;left:50%;top:50%;z-index:2;width:38px;height:48px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(23,21,18,.45))}
+.info-map-pin-label{position:absolute;left:calc(50% + 15px);top:calc(50% - 46px);z-index:2;pointer-events:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-family:var(--sans);font-size:11px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 4px 12px rgba(23,21,18,.22)}
 .info-map-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .info-map-cap a{color:var(--gold);text-decoration:none;font-weight:600;white-space:nowrap}
 .info-popover .info-rows dd.gstin{font-family:var(--mono);font-size:13px;letter-spacing:.06em;overflow-wrap:anywhere}
@@ -789,7 +792,11 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
     <div><dt>Contact</dt><dd><a href="tel:+918076772950">+91 8076772950</a></dd></div>
   </dl>
   <div class="info-map">
-    <iframe title="Google Map — A-64, KHASRA NO. 453, A-BLOCK, DUGGAL COLONY, Devli Road, Khanpur, New Delhi, South Delhi, Delhi, 110062" data-map-src="https://www.google.com/maps?q=A-64%2C+KHASRA+NO.+453%2C+A-BLOCK%2C+DUGGAL+COLONY%2C+Devli+Road%2C+Khanpur%2C+New+Delhi%2C+South+Delhi%2C+Delhi%2C+110062&amp;z=17&amp;output=embed" width="324" height="176" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="info-map-frame">
+    <iframe title="Google Map — Bolani Trading Co., A-64, KHASRA NO. 453, A-BLOCK, DUGGAL COLONY, Devli Road, Khanpur, New Delhi, South Delhi, Delhi, 110062" data-map-src="https://www.google.com/maps?q=A-64%2C+KHASRA+NO.+453%2C+A-BLOCK%2C+DUGGAL+COLONY%2C+Devli+Road%2C+Khanpur%2C+New+Delhi%2C+South+Delhi%2C+Delhi%2C+110062&amp;z=17&amp;output=embed" width="324" height="176" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <svg class="info-map-pin" viewBox="0 0 38 48" aria-hidden="true" focusable="false"><path d="M19 47C19 47 3 30 3 17A16 16 0 1 1 35 17C35 30 19 47 19 47Z" fill="#D93025" stroke="#fff" stroke-width="1.6"/><circle cx="19" cy="17" r="6" fill="#fff"/></svg>
+    <span class="info-map-pin-label" aria-hidden="true">Bolani Trading Co.</span>
+    </div>
     <div class="info-map-cap"><span>Khanpur, New Delhi</span><a href="https://www.google.com/maps?q=A-64%2C+KHASRA+NO.+453%2C+A-BLOCK%2C+DUGGAL+COLONY%2C+Devli+Road%2C+Khanpur%2C+New+Delhi%2C+South+Delhi%2C+Delhi%2C+110062" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
   </div>
   <a class="info-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=A-64%2C+KHASRA+NO.+453%2C+A-BLOCK%2C+DUGGAL+COLONY%2C+Devli+Road%2C+Khanpur%2C+New+Delhi%2C+110062" target="_blank" rel="noopener" aria-label="Get directions to Bolani Trading Co. from your current location (opens Google Maps in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Get Directions</a>

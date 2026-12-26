@@ -838,15 +838,23 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
   window.addEventListener("scroll", function(){ if (menuIsOpen()) closeMenu(); }, {passive:true});
   window.addEventListener("resize", function(){ if (window.innerWidth > 1080) closeMenu(); });
 
-  /* Hash routing */
+  /* Clean section routing: one main link, section name appended.
+     Each section also exists as its own folder page (profile/, expertise/,
+     case-studies/, index/) so direct-open and refresh stay on that section. */
+  var BASE = (function(){
+    var p = window.location.pathname.replace(/index\.html$/, "");
+    var seg = p.replace(/\/$/, "").split("/").pop();
+    if (PAGES.indexOf(seg) >= 0) p = p.replace(new RegExp(seg + "/?$"), "");
+    if (p.slice(-1) !== "/") p += "/";
+    return p;
+  })();
+  function pageUrl(page){ return page === "index" ? BASE : BASE + page + "/"; }
   function currentPage(){
-    var h = window.location.hash || "#/";
-    var name = h.replace(/^#\/?/, "") || "index";
-    if (PAGES.indexOf(name) < 0){
-      if (window.history && history.replaceState) history.replaceState(null, "", "#/");
-      return "index";
-    }
-    return name;
+    var seg = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "").split("/").pop();
+    if (PAGES.indexOf(seg) >= 0) return seg;
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (PAGES.indexOf(h) >= 0) return h;
+    return "index";
   }
   function route(scrollTop){
     var page = currentPage();
@@ -854,7 +862,9 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
       el.classList.toggle("active", el.getAttribute("data-page") === page);
     });
     document.querySelectorAll("[data-nav]").forEach(function(a){
-      a.classList.toggle("active", a.getAttribute("data-nav") === page);
+      var on = a.getAttribute("data-nav") === page;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     document.title = TITLES[page];
     if (typeof setInfo === 'function') setInfo(false);
@@ -862,18 +872,36 @@ footer .social-btn:hover{background:var(--gold);border-color:var(--gold);color:#
     if (scrollTop){ var de=document.documentElement; var prev=de.style.scrollBehavior; de.style.scrollBehavior="auto"; window.scrollTo(0,0); de.style.scrollBehavior=prev; }
     observeReveals();
   }
-  window.addEventListener("hashchange", function(){ route(true); });
-  /* Tapping the current page's link (or the logo on Index) scrolls back to top */
+  /* Rewrite legacy #/section links to clean section links and navigate
+     without a full reload; Back/Forward restore the section from the URL. */
   document.querySelectorAll('a[href^="#/"]').forEach(function(a){
+    var target = a.getAttribute("href").replace(/^#\/?/, "") || "index";
+    if (PAGES.indexOf(target) < 0) target = "index";
+    a.setAttribute("href", pageUrl(target));
+    a.setAttribute("data-route", target);
     a.addEventListener("click", function(ev){
-      var target = a.getAttribute("href").replace(/^#\/?/, "") || "index";
+      ev.preventDefault();
+      closeMenu();
       if (target === currentPage()){
-        ev.preventDefault();
-        closeMenu();
         window.scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"});
+        return;
+      }
+      if (window.history && history.pushState){
+        history.pushState({page: target}, "", pageUrl(target));
+        route(true);
+      } else {
+        window.location.href = pageUrl(target);
       }
     });
   });
+  window.addEventListener("popstate", function(){ route(true); });
+  /* Old shared #/section links land on the same section with a clean URL. */
+  (function(){
+    var h = (window.location.hash || "").replace(/^#\/?/, "");
+    if (PAGES.indexOf(h) >= 0 && window.history && history.replaceState){
+      history.replaceState({page: h}, "", pageUrl(h));
+    }
+  })();
 
   /* Scroll reveal animations */
   var observer = null;
